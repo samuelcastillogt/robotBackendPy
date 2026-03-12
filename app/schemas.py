@@ -68,3 +68,14 @@ class ExecutionResult(BaseModel):
     status: Literal["success", "error"]
     screenshotBase64: Optional[str] = None
     message: Optional[str] = None
+    steps: List["ExecutionStep"] = Field(default_factory=list)
+
+
+class ExecutionStep(BaseModel):
+    blockId: str
+    actionType: str
+    status: Literal["success", "error"]
+    message: Optional[str] = None
+
+
+ExecutionResult.update_forward_refs()

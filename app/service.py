@@ -6,7 +6,7 @@ from typing import Iterable, List
 from fastapi import HTTPException
 
 from .repositories import FlowRepository
-from .schemas import ActionDefinition, FlowBlock, FlowModel, ReorderRequest
+from .schemas import ActionDefinition, CatalogParameter, FlowBlock, FlowModel, ReorderRequest
 
 
 class ActionRegistry:
@@ -22,23 +22,23 @@ class ActionRegistry:
                 category="Navegación",
                 icon="↗",
                 parameters=[
-                    {
-                        "key": "url",
-                        "label": "URL",
-                        "kind": "text",
-                        "required": True,
-                        "placeholder": "https://",
-                    },
-                    {
-                        "key": "waitFor",
-                        "label": "Esperar hasta",
-                        "kind": "enum",
-                        "defaultValue": "load",
-                        "options": [
+                    CatalogParameter(
+                        key="url",
+                        label="URL",
+                        kind="text",
+                        required=True,
+                        placeholder="https://",
+                    ),
+                    CatalogParameter(
+                        key="waitFor",
+                        label="Esperar hasta",
+                        kind="enum",
+                        defaultValue="load",
+                        options=[
                             {"label": "Página cargada", "value": "load"},
                             {"label": "Red inactiva", "value": "networkidle"},
                         ],
-                    },
+                    ),
                 ],
             ),
             ActionDefinition(
@@ -48,25 +48,25 @@ class ActionRegistry:
                 category="Entradas",
                 icon="⌕",
                 parameters=[
-                    {
-                        "key": "selector.strategy",
-                        "label": "Estrategia",
-                        "kind": "enum",
-                        "defaultValue": "css",
-                        "options": [
+                    CatalogParameter(
+                        key="selector.strategy",
+                        label="Estrategia",
+                        kind="enum",
+                        defaultValue="css",
+                        options=[
                             {"label": "CSS", "value": "css"},
                             {"label": "XPath", "value": "xpath"},
                             {"label": "TestId", "value": "testId"},
                         ],
-                    },
-                    {
-                        "key": "selector.value",
-                        "label": "Selector",
-                        "kind": "text",
-                        "required": True,
-                        "placeholder": "input[name=email]",
-                    },
-                    {"key": "alias", "label": "Alias", "kind": "text"},
+                    ),
+                    CatalogParameter(
+                        key="selector.value",
+                        label="Selector",
+                        kind="text",
+                        required=True,
+                        placeholder="input[name=email]",
+                    ),
+                    CatalogParameter(key="alias", label="Alias", kind="text"),
                 ],
                 outputs=["elementRef"],
             ),
@@ -77,9 +77,9 @@ class ActionRegistry:
                 category="Entradas",
                 icon="⌨",
                 parameters=[
-                    {"key": "targetRef", "label": "Referencia", "kind": "text", "required": True},
-                    {"key": "text", "label": "Texto", "kind": "textarea", "required": True},
-                    {"key": "delayBetweenChars", "label": "Delay (ms)", "kind": "number", "defaultValue": 0},
+                    CatalogParameter(key="targetRef", label="Referencia", kind="text", required=True),
+                    CatalogParameter(key="text", label="Texto", kind="textarea", required=True),
+                    CatalogParameter(key="delayBetweenChars", label="Delay (ms)", kind="number", defaultValue=0),
                 ],
             ),
             ActionDefinition(
@@ -89,8 +89,19 @@ class ActionRegistry:
                 category="Acciones",
                 icon="🖱",
                 parameters=[
-                    {"key": "targetRef", "label": "Referencia o selector", "kind": "text", "required": True},
-                    {"key": "waitAfter", "label": "Espera luego (ms)", "kind": "number", "defaultValue": 0},
+                    CatalogParameter(key="targetRef", label="Referencia o selector", kind="text", required=True),
+                    CatalogParameter(key="waitAfter", label="Espera luego (ms)", kind="number", defaultValue=0),
+                ],
+            ),
+            ActionDefinition(
+                code="web.pressEnter",
+                name="Presionar Enter",
+                description="Envía la tecla Enter sobre el elemento referenciado",
+                category="Acciones",
+                icon="↵",
+                parameters=[
+                    CatalogParameter(key="targetRef", label="Referencia", kind="text", required=True),
+                    CatalogParameter(key="waitAfter", label="Espera luego (ms)", kind="number", defaultValue=0),
                 ],
             ),
             ActionDefinition(
@@ -100,18 +111,18 @@ class ActionRegistry:
                 category="Validaciones",
                 icon="✔",
                 parameters=[
-                    {"key": "selector.value", "label": "Selector", "kind": "text", "required": True},
-                    {
-                        "key": "selector.strategy",
-                        "label": "Estrategia",
-                        "kind": "enum",
-                        "defaultValue": "css",
-                        "options": [
+                    CatalogParameter(key="selector.value", label="Selector", kind="text", required=True),
+                    CatalogParameter(
+                        key="selector.strategy",
+                        label="Estrategia",
+                        kind="enum",
+                        defaultValue="css",
+                        options=[
                             {"label": "CSS", "value": "css"},
                             {"label": "XPath", "value": "xpath"},
                         ],
-                    },
-                    {"key": "timeoutMs", "label": "Timeout (ms)", "kind": "number", "defaultValue": 5000},
+                    ),
+                    CatalogParameter(key="timeoutMs", label="Timeout (ms)", kind="number", defaultValue=5000),
                 ],
             ),
         ]

@@ -57,7 +57,4 @@ async def reorder_flow(flow_id: str, payload: list[ReorderRequest], service: Flo
 @app.post("/api/flows/{flow_id}/execute")
 async def execute_flow(flow_id: str, service: FlowService = Depends(get_flow_service)):
     runner = FlowRunner(service)
-    result = await runner.execute(flow_id)
-    if result.status == "error":
-        raise HTTPException(status_code=500, detail=result.model_dump())
-    return result
+    return await runner.execute(flow_id)
